@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 260px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f0f11; color: #e8e6f0; padding: 18px;
+    }
+    h1 {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #a78bfa; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    h1::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: #a78bfa; box-shadow: 0 0 6px #a78bfa; display: inline-block;
+    }
+    label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #6b6880;
+      display: block; margin-bottom: 5px;
+    }
+    input[type="time"] {
+      width: 100%; background: #1a1a20; border: 1px solid #2e2b3a;
+      border-radius: 6px; color: #a78bfa; font-size: 22px;
+      font-weight: 700; text-align: center; padding: 10px;
+      outline: none; transition: border-color 0.15s;
+    }
+    input[type="time"]:focus { border-color: #a78bfa; }
+    #btn-arm {
+      width: 100%; margin-top: 14px; padding: 11px;
+      border: none; border-radius: 7px; font-size: 12px;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; background: #a78bfa; color: #0f0f11;
+      transition: background 0.15s;
+    }
+    #btn-arm:hover { background: #c4b5fd; }
+    #btn-arm.armed { background: #1a1a20; color: #a78bfa; border: 1px solid #a78bfa; }
+    #log-panel {
+      margin-top: 12px; background: #0a0a0d; border: 1px solid #1e1c28;
+      border-radius: 6px; padding: 8px; height: 110px; overflow-y: auto;
+      font-family: monospace; font-size: 11px;
+    }
+    .ll { padding: 1px 0; line-height: 1.5; color: #6b6880; }
+    .ll.ok   { color: #4ade80; }
+    .ll.err  { color: #f87171; }
+    .ll.live { color: #facc15; }
+    .lt { color: #3d3a4a; margin-right: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Ticket Sniper</h1>
+  <label>Hora de disparo</label>
+  <input type="time" id="time" step="1" value="11:00:00">
+  <button id="btn-arm">Armar</button>
+  <div id="log-panel">
+    <div class="ll"><span class="lt">--:--:--</span>Configura la hora y pulsa Armar</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
