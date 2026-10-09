@@ -1,0 +1,15 @@
+# Packaged builds
+*.zip
+*.crx
+*.pem
+
+# Environment
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

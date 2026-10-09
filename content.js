@@ -59,7 +59,7 @@
       'a[class*="checkout" i]',
     ];
     for (let i = 1; i <= retries; i++) {
-      // Buscar siempre primero por data-testid exacto — ignorar width (puede ser 0 en Svelte)
+      // Buscar siempre primero por data-testid exacto. Ignorar width (puede ser 0 en Svelte)
       const exact = document.querySelector('[data-testid="checkout-btn"]');
       if (exact) {
         const disabled = exact.disabled || exact.getAttribute('aria-disabled') === 'true' || exact.getAttribute('data-loading') === 'true';
@@ -70,11 +70,11 @@
           log('✔ Continue OK', 'ok');
           return;
         }
-        log(`… Continue deshabilitado — intento ${i}/${retries}`, 'live');
+        log(`… Continue deshabilitado, intento ${i}/${retries}`, 'live');
         await sleep(delayMs);
         continue;
       }
-      log(`… Continue no encontrado — intento ${i}/${retries}`, 'live');
+      log(`… Continue no encontrado, intento ${i}/${retries}`, 'live');
       await sleep(delayMs);
     }
     log('✘ Continue no encontrado', 'err');
@@ -146,7 +146,7 @@
     if (d.armed && d.time && !d.fired) {
       startTimer(d.time);
     }
-    // Si fired=true significa que ya se disparó — no hacer nada más
+    // Si fired=true significa que ya se disparó: no hacer nada más
   });
 
 })();
